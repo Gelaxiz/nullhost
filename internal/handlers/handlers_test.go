@@ -42,8 +42,8 @@ func setupTestServer(t *testing.T) (*Server, func()) {
 		SiteDomain:      "127.0.0.1:5005",
 		BaseURL:         "http://127.0.0.1:5005",
 		SecretKey:       "test-secret-key-1234567890",
-		AdminPassword:   "Syyskuu_05",
-		AdminTOTPSecret: "VTAE42SXAHBHR3EZ",
+		AdminPassword:   "test-admin-password",
+		AdminTOTPSecret: "JBSWY3DPEHPK3PXP",
 		UploadFolder:    uploadDir,
 		DBPath:          dbPath,
 	}
@@ -161,7 +161,7 @@ func TestHandlers_AdminAuthAndDashboard(t *testing.T) {
 		t.Fatalf("failed to generate totp: %v", err)
 	}
 
-	form := fmt.Sprintf("password=Syyskuu_05&totp_code=%s", totpCode)
+	form := fmt.Sprintf("password=test-admin-password&totp_code=%s", totpCode)
 	loginReq := httptest.NewRequest(http.MethodPost, "/admin", strings.NewReader(form))
 	loginReq.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	loginRec := httptest.NewRecorder()

@@ -32,6 +32,9 @@ func main() {
 	}
 
 	cfg := config.LoadConfig(envPath)
+	if cfg.SecretKey == "" || cfg.AdminPassword == "" || cfg.AdminTOTPSecret == "" {
+		log.Fatal("[Nullhost] FATAL: SECRET_KEY, ADMIN_PASSWORD and ADMIN_TOTP_SECRET must be set")
+	}
 	log.Printf("[Nullhost] Configuration loaded: Host=%s, Port=%s, Domain=%s", cfg.Host, cfg.Port, cfg.SiteDomain)
 
 	// Open SQLite database

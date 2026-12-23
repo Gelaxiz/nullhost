@@ -61,7 +61,7 @@ func LoadConfig(envPath string) *Config {
 
 	turnstileSecret := getEnv("TURNSTILE_SECRET", getEnv("CF_TURNSTILE_SECRET_KEY", ""))
 	turnstileSiteKey := getEnv("TURNSTILE_SITE_KEY", getEnv("CF_TURNSTILE_SITE_KEY", ""))
-	mobileAppKey := getEnv("NULLHOST_MOBILE_APP_KEY", "nullhost_secret_mobile_app_key_2026")
+	mobileAppKey := getEnv("NULLHOST_MOBILE_APP_KEY", "")
 
 	dbPath := getEnv("DB_PATH", "nullhost.db")
 	if dbPath == "nullhost.db" {
@@ -87,9 +87,9 @@ func LoadConfig(envPath string) *Config {
 		SiteDomain:         siteDomain,
 		SiteName:           getEnv("SITE_NAME", "nullhost"),
 		DmcaEmail:          getEnv("DMCA_EMAIL", "dmca@gelaxiz.xyz"),
-		SecretKey:          getEnv("SECRET_KEY", "default-dev-secret-key-change-in-production"),
-		AdminPassword:      getEnv("ADMIN_PASSWORD", "Syyskuu_05"),
-		AdminTOTPSecret:    getEnv("ADMIN_TOTP_SECRET", "VTAE42SXAHBHR3EZ"),
+		SecretKey:          getEnv("SECRET_KEY", ""),
+		AdminPassword:      getEnv("ADMIN_PASSWORD", ""),
+		AdminTOTPSecret:    getEnv("ADMIN_TOTP_SECRET", ""),
 		TurnstileSecretKey: turnstileSecret,
 		TurnstileSiteKey:   turnstileSiteKey,
 		MobileAppKey:       mobileAppKey,

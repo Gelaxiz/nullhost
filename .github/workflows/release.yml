@@ -1,0 +1,27 @@
+name: Build and release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Test
+        run: go test ./...
+      - name: Build
+        run: go build -ldflags="-s -w" -trimpath -o nullhost ./cmd/nullhost
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag="v$(date -u +%Y%m%d)-${GITHUB_SHA::7}"
+          gh release create "$tag" nullhost --title "$tag" --generate-notes

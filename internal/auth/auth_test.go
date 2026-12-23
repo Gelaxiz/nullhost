@@ -19,9 +19,9 @@ func TestAuth_PasswordHashingAndVerification(t *testing.T) {
 }
 
 func TestAuth_AdminPasswordAndCooldown(t *testing.T) {
-	am := NewAdminManager("Syyskuu_05", "JBSWY3DPEHPK3PXP", "", "test-secret-key-32-chars-long12345")
+	am := NewAdminManager("test-admin-password", "JBSWY3DPEHPK3PXP", "", "test-secret-key-32-chars-long12345")
 
-	if !am.VerifyPassword("Syyskuu_05") {
+	if !am.VerifyPassword("test-admin-password") {
 		t.Errorf("expected admin password to match")
 	}
 
@@ -49,7 +49,7 @@ func TestAuth_AdminPasswordAndCooldown(t *testing.T) {
 }
 
 func TestAuth_SessionTokenSignAndValidate(t *testing.T) {
-	am := NewAdminManager("Syyskuu_05", "JBSWY3DPEHPK3PXP", "", "my-secret-key-123456789012345678")
+	am := NewAdminManager("test-admin-password", "JBSWY3DPEHPK3PXP", "", "my-secret-key-123456789012345678")
 	token := am.CreateSessionToken(3600)
 
 	if !am.ValidateSessionToken(token) {
@@ -88,13 +88,12 @@ func TestAuth_NumericIDGenerator(t *testing.T) {
 }
 
 func TestAuth_TOTPValidation(t *testing.T) {
-	secret := "VTAE42SXAHBHR3EZ"
+	secret := "JBSWY3DPEHPK3PXP"
 	now := time.Now().Unix()
 	code, err := GenerateTOTP(secret, now, 6)
 	if err != nil {
 		t.Fatalf("GenerateTOTP failed: %v", err)
 	}
-	t.Logf("Live TOTP code for %s at %d: %s", secret, now, code)
 
 	if !VerifyTOTP(secret, code, 1) {
 		t.Errorf("VerifyTOTP failed for valid code %s", code)

@@ -25,8 +25,6 @@ import (
 	"golang.org/x/crypto/scrypt"
 )
 
-const MobileAppKey = "nullhost_secret_mobile_app_key_2026"
-
 type AdminManager struct {
 	adminPassword  string
 	totpSecret     string

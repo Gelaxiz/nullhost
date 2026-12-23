@@ -79,17 +79,13 @@ func (s *Server) HandleAdminGate(w http.ResponseWriter, r *http.Request) {
 			totpCode = strings.TrimSpace(r.FormValue("totp"))
 		}
 
-		// 1. Password check
-		pwdValid := true
-		if s.Config.AdminPassword != "" {
-			pwdValid = subtle.ConstantTimeCompare([]byte(password), []byte(s.Config.AdminPassword)) == 1
+		if s.Config.AdminPassword == "" || s.Config.AdminTOTPSecret == "" {
+			s.Error(w, http.StatusServiceUnavailable, "admin login is not configured")
+			return
 		}
 
-		// 2. TOTP check (if configured)
-		totpValid := true
-		if s.Config.AdminTOTPSecret != "" {
-			totpValid = auth.VerifyTOTP(s.Config.AdminTOTPSecret, totpCode, 2)
-		}
+		pwdValid := subtle.ConstantTimeCompare([]byte(password), []byte(s.Config.AdminPassword)) == 1
+		totpValid := auth.VerifyTOTP(s.Config.AdminTOTPSecret, totpCode, 2)
 
 		if !pwdValid || !totpValid {
 			adminCooldowns.Store(ip, now)
